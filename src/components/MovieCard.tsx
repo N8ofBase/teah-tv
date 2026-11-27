@@ -14,6 +14,7 @@ export function MovieCard({ movie, onOpen }: { movie: Movie; onOpen: () => void 
         <span>
           {[movie.year, movie.director].filter(Boolean).join(' · ')}
         </span>
+        {movie.location ? <span className="card-loc">📍 {movie.location}</span> : null}
       </div>
     </button>
   );

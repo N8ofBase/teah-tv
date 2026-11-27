@@ -58,6 +58,10 @@ const ALIASES: Record<string, keyof MovieInput> = {
   runtime: 'runtimeMinutes',
   minutes: 'runtimeMinutes',
   format: 'format',
+  location: 'location',
+  storage: 'location',
+  shelf: 'location',
+  where: 'location',
 };
 
 const LIST_FIELDS = new Set(['genres', 'actors', 'awards']);
@@ -88,5 +92,5 @@ export function csvToMovies(text: string): { movies: MovieInput[]; unknownColumn
 }
 
 export const CSV_TEMPLATE =
-  'title,director,year,genres,studio,actors,awards,rating,runtime,format,synopsis\n' +
-  '"The Princess Bride",Rob Reiner,1987,Adventure;Comedy;Fantasy,20th Century Fox,"Cary Elwes;Robin Wright;Mandy Patinkin",Hugo Award,PG,98,Blu-ray,"A grandfather reads his grandson a tale of true love."\n';
+  'title,director,year,genres,studio,actors,awards,rating,runtime,format,location,synopsis\n' +
+  '"The Princess Bride",Rob Reiner,1987,Adventure;Comedy;Fantasy,20th Century Fox,"Cary Elwes;Robin Wright;Mandy Patinkin",Hugo Award,PG,98,Blu-ray,Binder 2,"A grandfather reads his grandson a tale of true love."\n';

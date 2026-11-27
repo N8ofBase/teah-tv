@@ -9,7 +9,7 @@ interface Props {
   onEdit: () => void;
   onDelete: () => void;
   onToggleFavorite: () => void;
-  onSearch: (field: 'director' | 'actor' | 'genre' | 'studio' | 'award', value: string) => void;
+  onSearch: (field: 'director' | 'actor' | 'genre' | 'studio' | 'award' | 'location', value: string) => void;
 }
 
 export function MovieDetail({ movie, onClose, onPlay, onEdit, onDelete, onToggleFavorite, onSearch }: Props) {
@@ -54,6 +54,12 @@ export function MovieDetail({ movie, onClose, onPlay, onEdit, onDelete, onToggle
           </div>
           {movie.synopsis ? <p className="synopsis">{movie.synopsis}</p> : null}
           <dl>
+            {movie.location ? (
+              <>
+                <dt>Kept in</dt>
+                <dd>{chip('location', movie.location)}</dd>
+              </>
+            ) : null}
             {movie.director ? (
               <>
                 <dt>Director</dt>

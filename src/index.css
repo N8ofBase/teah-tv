@@ -100,6 +100,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .fav-badge { right: 8px; color: var(--accent); }
 .card-meta { padding: 8px 2px; display: flex; flex-direction: column; gap: 2px; }
 .card-meta strong { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card-meta .card-loc { color: var(--accent-2); }
 .card-meta span { color: var(--muted); font-size: 0.85rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 .empty { text-align: center; padding: 80px 24px; }

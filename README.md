@@ -6,6 +6,7 @@ A private, searchable vault for Teah's movie collection, with a little streaming
 - **Click any name** on a movie (a director, actor, studio, award) to see everything else in the vault that shares it.
 - **Upload digital copies** (large files upload in parts, with a progress bar) and **watch them** in the browser. It remembers where you stopped.
 - **🎲 Play random movie** picks something to watch. If a search or filter is active, it picks from those results, so "random comedy from the 90s" works.
+- **Know where the disc is:** every movie can record where its physical copy is kept ("Binder 2", "TV stand 2"), and you can search or filter by location.
 - **Import** an existing list from a CSV spreadsheet.
 - **Private by design:** sign-in is required for everything, public sign-up is turned off, and every video lives in a private S3 bucket reached only by short-lived signed links.
 

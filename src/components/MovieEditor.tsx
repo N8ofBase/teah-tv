@@ -7,6 +7,7 @@ interface Props {
   movie?: Movie;
   onClose: () => void;
   onSave: (input: MovieInput) => Promise<void>;
+  locations?: string[];
 }
 
 const join = (l: (string | null)[] | null | undefined) => cleanList(l).join(', ');
@@ -16,7 +17,7 @@ const toInt = (s: string) => {
   return Number.isNaN(n) ? null : n;
 };
 
-export function MovieEditor({ movie, onClose, onSave }: Props) {
+export function MovieEditor({ movie, onClose, onSave, locations = [] }: Props) {
   const [f, setF] = useState({
     title: movie?.title ?? '',
     director: movie?.director ?? '',
@@ -28,6 +29,7 @@ export function MovieEditor({ movie, onClose, onSave }: Props) {
     rating: movie?.rating ?? '',
     runtime: movie?.runtimeMinutes ? String(movie.runtimeMinutes) : '',
     format: movie?.format ?? '',
+    location: movie?.location ?? '',
     synopsis: movie?.synopsis ?? '',
   });
   const [posterFile, setPosterFile] = useState<File | null>(null);
@@ -73,6 +75,7 @@ export function MovieEditor({ movie, onClose, onSave }: Props) {
         rating: f.rating.trim() || null,
         runtimeMinutes: toInt(f.runtime),
         format: f.format.trim() || null,
+        location: f.location.trim() || null,
         synopsis: f.synopsis.trim() || null,
         posterKey,
         videoKey,
@@ -139,6 +142,15 @@ export function MovieEditor({ movie, onClose, onSave }: Props) {
               <option>DVD</option>
               <option>VHS</option>
             </select>
+          </label>
+          <label>
+            Where it's kept
+            <input value={f.location} onChange={set('location')} list="teah-locations" placeholder="Binder 2, TV stand 2…" />
+            <datalist id="teah-locations">
+              {locations.map((l) => (
+                <option key={l} value={l} />
+              ))}
+            </datalist>
           </label>
           <label>
             Poster image

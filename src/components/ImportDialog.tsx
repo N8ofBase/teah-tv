@@ -34,7 +34,7 @@ export function ImportDialog({ onClose, onDone }: { onClose: () => void; onDone:
       <h2>Import from a spreadsheet</h2>
       <p className="muted">
         Save your list as CSV with a header row. Recognized columns: title, director, year, genres, studio,
-        actors, awards, rating, runtime, format, synopsis. Separate several genres, actors or awards with a
+        actors, awards, rating, runtime, format, location (where the physical copy is kept), synopsis. Separate several genres, actors or awards with a
         semicolon.
       </p>
       <p>

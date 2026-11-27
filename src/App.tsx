@@ -3,6 +3,7 @@ import { client, listAllMovies, type Movie, type MovieInput } from './lib/client
 import { removeFile } from './lib/media';
 import {
   allDecades,
+  allLocations,
   allGenres,
   applyFilters,
   emptyFilters,
@@ -54,6 +55,7 @@ export default function App({ signOut, userEmail }: Props) {
   const shown = useMemo(() => applyFilters(movies, filters), [movies, filters]);
   const genres = useMemo(() => allGenres(movies), [movies]);
   const decades = useMemo(() => allDecades(movies), [movies]);
+  const locations = useMemo(() => allLocations(movies), [movies]);
   const watchable = useMemo(() => movies.filter((m) => m.videoKey), [movies]);
   const byId = (id?: string) => movies.find((m) => m.id === id);
 
@@ -99,7 +101,7 @@ export default function App({ signOut, userEmail }: Props) {
 
   const current = dialog && 'id' in dialog ? byId(dialog.id) : undefined;
   const isFiltered =
-    filters.query || filters.genre || filters.decade || filters.onlyWatchable || filters.onlyFavorites;
+    filters.query || filters.genre || filters.decade || filters.location || filters.onlyWatchable || filters.onlyFavorites;
 
   return (
     <div className="app">
@@ -147,7 +149,7 @@ export default function App({ signOut, userEmail }: Props) {
           </select>
           <input
             type="search"
-            placeholder="Search titles, directors, actors, studios, awards…"
+            placeholder="Search titles, directors, actors, studios, awards, locations…"
             value={filters.query}
             onChange={(e) => patch({ query: e.target.value })}
             autoFocus
@@ -168,6 +170,14 @@ export default function App({ signOut, userEmail }: Props) {
               </option>
             ))}
           </select>
+          {locations.length ? (
+            <select value={filters.location} onChange={(e) => patch({ location: e.target.value })} aria-label="Location">
+              <option value="">Any location</option>
+              {locations.map((l) => (
+                <option key={l}>{l}</option>
+              ))}
+            </select>
+          ) : null}
           <select value={filters.sort} onChange={(e) => patch({ sort: e.target.value as SortKey })} aria-label="Sort">
             <option value="title">A to Z</option>
             <option value="year-desc">Newest first</option>
@@ -246,6 +256,7 @@ export default function App({ signOut, userEmail }: Props) {
           movie={current}
           onClose={() => setDialog(current ? { kind: 'detail', id: current.id } : null)}
           onSave={(input) => saveMovie(input, current?.id)}
+          locations={locations}
         />
       ) : null}
       {dialog?.kind === 'play' && current ? <Player movie={current} onClose={() => setDialog(null)} /> : null}

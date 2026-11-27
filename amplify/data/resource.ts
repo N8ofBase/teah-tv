@@ -14,6 +14,7 @@ const schema = a.schema({
       rating: a.string(), // e.g. PG-13
       runtimeMinutes: a.integer(),
       format: a.string(), // e.g. Blu-ray, DVD, 4K, Digital
+      location: a.string(), // where the physical copy lives, e.g. "Binder 2", "TV stand 2"
       posterKey: a.string(), // S3 key under posters/
       videoKey: a.string(), // S3 key under movies/
       favorite: a.boolean(),
