@@ -25,9 +25,15 @@ const components = {
   },
 };
 
+const formFields = {
+  signUp: {
+    email: { label: 'Email (must be on the guest list)', order: 1 },
+  },
+};
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <Authenticator hideSignUp components={components}>
+    <Authenticator components={components} formFields={formFields}>
       {({ signOut, user }) => <App signOut={signOut} userEmail={user?.signInDetails?.loginId} />}
     </Authenticator>
   </StrictMode>,
