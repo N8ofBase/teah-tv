@@ -17,6 +17,9 @@ import { MovieDetail } from './components/MovieDetail';
 import { MovieEditor } from './components/MovieEditor';
 import { Player } from './components/Player';
 import { ImportDialog } from './components/ImportDialog';
+import { UploadDialog } from './components/UploadDialog';
+import { AddHub } from './components/AddHub';
+import { moviesToCsv } from './lib/csv';
 
 interface Props {
   signOut?: () => void;
@@ -28,6 +31,8 @@ type Dialog =
   | { kind: 'edit'; id?: string }
   | { kind: 'play'; id: string }
   | { kind: 'import' }
+  | { kind: 'upload' }
+  | { kind: 'hub' }
   | null;
 
 export default function App({ signOut, userEmail }: Props) {
@@ -61,11 +66,20 @@ export default function App({ signOut, userEmail }: Props) {
 
   const patch = (p: Partial<Filters>) => setFilters((f) => ({ ...f, ...p }));
 
-  async function saveMovie(input: MovieInput, id?: string) {
+  async function saveMovie(input: MovieInput, id?: string, stay = false) {
     const res = id ? await client.models.Movie.update({ id, ...input }) : await client.models.Movie.create(input);
     if (res.errors?.length) throw new Error(res.errors.map((e) => e.message).join('; '));
     await reload();
-    if (res.data) setDialog({ kind: 'detail', id: res.data.id });
+    if (res.data && !stay) setDialog({ kind: 'detail', id: res.data.id });
+  }
+
+  function exportCsv() {
+    const blob = new Blob([moviesToCsv(movies)], { type: 'text/csv' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `teah-tv-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(a.href);
   }
 
   async function deleteMovie(m: Movie) {
@@ -119,13 +133,16 @@ export default function App({ signOut, userEmail }: Props) {
           >
             🎲 Play random movie
           </button>
-          <button className="btn" onClick={() => setDialog({ kind: 'edit' })}>
-            + Add movie
+          <button className="btn" onClick={() => setDialog({ kind: 'hub' })}>
+            + Add
           </button>
           <details className="menu">
             <summary className="btn">⋯</summary>
             <div className="menu-list">
-              <button onClick={() => setDialog({ kind: 'import' })}>Import from CSV</button>
+              <button onClick={() => setDialog({ kind: 'edit' })}>Type in a title</button>
+              <button onClick={() => setDialog({ kind: 'import' })}>Import a list</button>
+              <button onClick={() => setDialog({ kind: 'upload' })}>Upload digital files</button>
+              <button onClick={exportCsv} disabled={!movies.length}>Export to spreadsheet</button>
               <button onClick={surpriseMe}>Surprise me (any movie)</button>
               {userEmail ? <span className="muted small">{userEmail}</span> : null}
               <button onClick={signOut}>Sign out</button>
@@ -219,13 +236,16 @@ export default function App({ signOut, userEmail }: Props) {
       {!loading && movies.length === 0 ? (
         <div className="empty">
           <h2>The vault is empty</h2>
-          <p>Add your first movie, or import your whole list from a spreadsheet.</p>
+          <p>Type in a title, import her whole list from a spreadsheet, or upload a batch of digital movies.</p>
           <div className="detail-actions center">
             <button className="btn btn-primary" onClick={() => setDialog({ kind: 'edit' })}>
-              + Add movie
+              ✍️ Type it in
             </button>
             <button className="btn" onClick={() => setDialog({ kind: 'import' })}>
-              Import CSV
+              📋 Import a list
+            </button>
+            <button className="btn" onClick={() => setDialog({ kind: 'upload' })}>
+              ⬆️ Upload files
             </button>
           </div>
         </div>
@@ -255,12 +275,17 @@ export default function App({ signOut, userEmail }: Props) {
         <MovieEditor
           movie={current}
           onClose={() => setDialog(current ? { kind: 'detail', id: current.id } : null)}
-          onSave={(input) => saveMovie(input, current?.id)}
+          onSave={(input, stay) => saveMovie(input, current?.id, stay)}
           locations={locations}
+          existing={movies}
         />
       ) : null}
       {dialog?.kind === 'play' && current ? <Player movie={current} onClose={() => setDialog(null)} /> : null}
-      {dialog?.kind === 'import' ? <ImportDialog onClose={() => setDialog(null)} onDone={reload} /> : null}
+      {dialog?.kind === 'import' ? <ImportDialog existing={movies} onClose={() => setDialog(null)} onDone={reload} /> : null}
+      {dialog?.kind === 'upload' ? <UploadDialog existing={movies} onClose={() => setDialog(null)} onDone={reload} /> : null}
+      {dialog?.kind === 'hub' ? (
+        <AddHub onClose={() => setDialog(null)} onPick={(m) => setDialog(m === 'type' ? { kind: 'edit' } : { kind: m })} />
+      ) : null}
     </div>
   );
 }

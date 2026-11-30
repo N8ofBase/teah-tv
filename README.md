@@ -4,10 +4,14 @@ A private, searchable vault for Teah's movie collection, with a little streaming
 
 - **Search** by title, director, year, genre, studio, actor, or award (or everything at once), plus genre, decade, "watchable now" and favorites filters.
 - **Click any name** on a movie (a director, actor, studio, award) to see everything else in the vault that shares it.
-- **Upload digital copies** (large files upload in parts, with a progress bar) and **watch them** in the browser. It remembers where you stopped.
+- **Three ways to add media** from the **+ Add** button:
+  - **Type it in:** one form with every detail (type, year, director, studio, genres, actors, awards, rating, runtime, format, edition, where the disc is kept, barcode, notes, synopsis, poster, video). **Save and add another** keeps the type, format and location, so cataloging a whole binder goes fast, and it warns you if a title is already in the vault.
+  - **Import a list:** choose a CSV file or paste rows straight from Excel or Google Sheets. You see a preview first, titles already in the vault are spotted, and you choose to update them, skip them, or add another copy.
+  - **Upload digital files:** drop in a batch of videos at once. File names like `The.Iron.Giant.1999.1080p.mp4` become "The Iron Giant (1999)", get matched to the title already in the vault, or become a new title. Each file shows its own progress bar, and big files upload in parts.
+- **Watch** any title with a digital copy in the browser. It remembers where you stopped.
+- **Export to spreadsheet** (in the ⋯ menu) downloads the whole catalog as a CSV in the same shape the importer reads, as a backup or for editing in bulk.
 - **🎲 Play random movie** picks something to watch. If a search or filter is active, it picks from those results, so "random comedy from the 90s" works.
 - **Know where the disc is:** every movie can record where its physical copy is kept ("Binder 2", "TV stand 2"), and you can search or filter by location.
-- **Import** an existing list from a CSV spreadsheet.
 - **Private by design:** sign-in is required for everything, public sign-up is turned off, and every video lives in a private S3 bucket reached only by short-lived signed links.
 
 Built with React + Vite on **AWS Amplify Gen 2**: Cognito (sign-in), AppSync + DynamoDB (the catalog), S3 (posters and movies).
@@ -49,8 +53,8 @@ Public sign-up is off, so you add people yourself:
 
 ## Using it
 
-- **Add movie** for one at a time, or **⋯ → Import from CSV** for the whole collection (there's a sample CSV in that dialog). In the CSV, separate multiple genres, actors or awards with `;`.
-- **Digital copies:** open a movie → **Edit** → choose the file. **MP4 (H.264 video, AAC audio)** plays in every browser and on phones. MKV/AVI files usually won't play in a browser; convert them first with the free [HandBrake](https://handbrake.fr) using the "Fast 1080p30" preset.
+- **+ Add** opens the three ways in. The import window has a sample sheet to download. In a spreadsheet, separate several genres, actors or awards in one cell with `;`. Column names are flexible (`Shelf`, `Storage` or `Location` all work, as do `Cast`/`Actors` and `UPC`/`Barcode`).
+- **Digital copies:** use **Upload digital files** for a batch, or open a title → **Edit** for one. **MP4 (H.264 video, AAC audio)** plays in every browser and on phones. MKV/AVI files usually won't play in a browser; convert them first with the free [HandBrake](https://handbrake.fr) using the "Fast 1080p30" preset.
 
 ## What it costs (rough AWS prices)
 - The catalog, sign-in, and hosting fit comfortably in the free tier or cost cents per month.

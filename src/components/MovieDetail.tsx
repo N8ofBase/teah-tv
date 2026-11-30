@@ -30,7 +30,7 @@ export function MovieDetail({ movie, onClose, onPlay, onEdit, onDelete, onToggle
             {movie.title} {movie.year ? <span className="muted">({movie.year})</span> : null}
           </h2>
           <p className="muted">
-            {[movie.rating, movie.runtimeMinutes ? `${movie.runtimeMinutes} min` : null, movie.format]
+            {[movie.mediaType && movie.mediaType !== 'Movie' ? movie.mediaType : null, movie.rating, movie.runtimeMinutes ? `${movie.runtimeMinutes} min` : null, movie.format, movie.edition]
               .filter(Boolean)
               .join(' · ')}
           </p>
@@ -91,6 +91,8 @@ export function MovieDetail({ movie, onClose, onPlay, onEdit, onDelete, onToggle
               </>
             ) : null}
           </dl>
+          {movie.notes ? <p className="notes">📝 {movie.notes}</p> : null}
+          {movie.barcode ? <p className="muted small">UPC {movie.barcode}</p> : null}
           {movie.lastWatchedAt ? (
             <p className="muted small">Last watched {new Date(movie.lastWatchedAt).toLocaleDateString()}</p>
           ) : null}
