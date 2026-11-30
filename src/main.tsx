@@ -5,6 +5,7 @@ import { Authenticator } from '@aws-amplify/ui-react';
 import '@aws-amplify/ui-react/styles.css';
 import outputs from '../amplify_outputs.json';
 import App from './App';
+import { PoweredBy } from './components/PoweredBy';
 import './index.css';
 
 Amplify.configure(outputs);
@@ -14,10 +15,13 @@ const components = {
   Header() {
     return (
       <div className="auth-brand">
-        <span className="logo-mark">▶</span> Teah TV
+        <img src="/teah-tv-logo.png" alt="Teah TV" className="auth-logo" />
         <p>Our family movie vault</p>
       </div>
     );
+  },
+  Footer() {
+    return <PoweredBy />;
   },
 };
 

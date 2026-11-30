@@ -19,6 +19,7 @@ import { Player } from './components/Player';
 import { ImportDialog } from './components/ImportDialog';
 import { UploadDialog } from './components/UploadDialog';
 import { AddHub } from './components/AddHub';
+import { PoweredBy } from './components/PoweredBy';
 import { moviesToCsv } from './lib/csv';
 
 interface Props {
@@ -121,8 +122,8 @@ export default function App({ signOut, userEmail }: Props) {
     <div className="app">
       <header className="topbar">
         <div className="brand">
-          <span className="logo-mark">▶</span>
-          <span>Teah TV</span>
+          <img src="/teah-tv-logo.png" alt="" className="brand-logo" />
+          <span className="brand-name">Teah TV</span>
         </div>
         <div className="top-actions">
           <button
@@ -256,6 +257,10 @@ export default function App({ signOut, userEmail }: Props) {
           ))}
         </main>
       )}
+
+      <footer className="site-footer">
+        <PoweredBy />
+      </footer>
 
       {dialog?.kind === 'detail' && current ? (
         <MovieDetail
